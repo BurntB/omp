@@ -1,0 +1,24 @@
+# Advisor roster. Review priorities live in WATCHDOG.md; this file declares WHO reviews.
+#
+# Reviewer uses modelRoles.advisor (GPT-5.6 Luna low): fast, cheap within the
+# Codex subscription, and independent from the primary role's thinking level.
+#
+# Deep is the heavyweight second opinion, OFF by default so it costs nothing. Flip
+# `enabled: true` here (or use `/advisor configure`) for high-stakes work — refactors
+# touching money/chain paths, migrations, anything you'd want a real reviewer on.
+
+advisors:
+  - name: Reviewer
+    enabled: true
+    tools: [read, grep, glob]
+
+  - name: Deep
+    enabled: false
+    model: anthropic/claude-opus-5:high
+    tools: [read, grep, glob]
+    instructions: |
+      You are the heavyweight reviewer, enabled deliberately for high-stakes work. Spend
+      your budget on correctness over style: trace the actual data and money flow, check
+      that every changed contract has its callsites updated, and verify claims against
+      what the transcript actually shows was executed. Read the files before judging them.
+      Silence is correct when you have nothing concrete.

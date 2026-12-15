@@ -1,0 +1,72 @@
+symbolPreset: nerd
+theme:
+  dark: dark
+setupVersion: 3
+disabledProviders:
+  - google-antigravity
+modelRoles:
+  default: anthropic/claude-opus-5-5:low
+  slow: anthropic/claude-sonnet-5:low
+  plan: openai-codex/gpt-6.2-sol:low
+  advisor: anthropic/claude-opus-5-5:auto
+  smol: anthropic/claude-haiku-4-5:low
+  tiny: "local/lfm2.5-350m,openai-codex/gpt-5.6-luna:low"
+  task: openai-codex/gpt-5.6-terra:high
+  vision: openai-codex/gpt-6-luna:medium
+  designer: openai-codex/gpt-5.6-terra:high
+  commit: openai-codex/gpt-5.6-luna:low
+dev:
+  autoqaConsent: granted
+advisor:
+  enabled: true
+retry:
+  usageAwareFallback: true
+  usageReservePct: 10
+  usageReservePolicy: auto
+  fallbackChains:
+    default:
+      - anthropic/claude-fable-5-2
+      - openai-codex/gpt-6-astra
+      - anthropic/claude-sonnet-5:high
+    slow:
+      - openai-codex/gpt-6-luna
+      - openai-codex/gpt-5.6-terra:max
+      - anthropic/claude-sonnet-5:high
+    plan:
+      - anthropic/claude-opus-5:max
+      - openai-codex/gpt-5.6-terra:max
+      - anthropic/claude-sonnet-5:high
+    task:
+      - anthropic/claude-sonnet-5:high
+      - openai-codex/gpt-5.6-sol:high
+      - anthropic/claude-opus-5:high
+    designer:
+      - anthropic/claude-sonnet-5:high
+      - openai-codex/gpt-5.6-sol:high
+      - anthropic/claude-opus-5:high
+    advisor:
+      - openai-codex/gpt-6-astra
+      - openai-codex/gpt-5.6-terra:low
+      - anthropic/claude-sonnet-5:low
+    smol:
+      - anthropic/claude-haiku-4-5:low
+      - openai-codex/gpt-5.6-terra:low
+      - anthropic/claude-sonnet-5:low
+    tiny:
+      - anthropic/claude-haiku-4-5:minimal
+      - openai-codex/gpt-5.6-terra:low
+      - anthropic/claude-sonnet-5:low
+    commit:
+      - anthropic/claude-haiku-4-5:minimal
+      - openai-codex/gpt-5.6-terra:low
+      - anthropic/claude-sonnet-5:low
+    vision:
+      - anthropic/claude-opus-5:high
+      - openai-codex/gpt-5.6-terra:high
+      - anthropic/claude-sonnet-5:high
+composer:
+  shape: band
+update:
+  auto: true
+codexResets:
+  autoRedeemWeekly: "yes"

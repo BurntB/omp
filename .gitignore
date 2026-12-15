@@ -1,0 +1,10 @@
+# Whitelist: only hand-maintained settings are tracked.
+*
+!.gitignore
+!AGENTS.md
+!WATCHDOG.md
+!WATCHDOG.yml
+!config.yml
+!mcp.json
+!agents/
+!agents/**
